@@ -672,12 +672,17 @@ body {
 .polaroid-face {
   position: relative;
   width: 100%;
+  height: auto; /* Evita que herede una altura fija vacía */
   border-radius: 12px;
   background: #ffffff;
   padding: 16px 16px 24px;
   box-shadow: 0 8px 24px var(--paper-shadow);
   display: flex;
   flex-direction: column;
+  align-items: center;      /* Centra horizontalmente la foto y el texto */
+  justify-content: center;  /* Centra verticalmente si hay margen extra */
+  text-align: center;
+  box-sizing: border-box;
 }
 
 .polaroid-inner .polaroid-face {
@@ -703,12 +708,9 @@ body {
 }
 
 .polaroid-photo-wrapper {
-  position: relative;
   width: 100%;
-  aspect-ratio: 7 / 6;
-  border-radius: 8px;
+  height: 220px; /* O la altura exacta en píxeles que prefieras para todas */
   overflow: hidden;
-  background: #f0ebe1;
 }
 
 .static-memories-row .polaroid-face {
@@ -724,9 +726,9 @@ body {
 .polaroid-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  transition: transform 0.4s ease;
+  object-fit: cover; /* Esto hace que la foto rellene el espacio recortando los sobrantes proporcionalmente */
+  object-position: center; /* Centra el enfoque de la imagen */
+  display: block;
 }
 
 .polaroid-flip-card:hover .polaroid-img {
