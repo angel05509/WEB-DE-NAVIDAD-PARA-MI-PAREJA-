@@ -13,11 +13,40 @@
   <!-- Estilos CSS -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="auth-locked">
 
   <!-- Lienzos para animación de nieve suave y fuegos artificiales -->
   <canvas id="snow-canvas"></canvas>
   <canvas id="fireworks-canvas"></canvas>
+
+  <!-- ======================================================================
+       🔐 PANTALLA DE ACCESO (ROL VER PARA ELLA / ROL CRUD PARA EL CREADOR)
+       ====================================================================== -->
+  <div class="auth-overlay active" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="auth-card">
+      <div class="auth-wax-badge">💌</div>
+      <p class="auth-kicker">Nuestro Libro de Aventuras</p>
+      <h2 class="auth-title" id="auth-title">Bienvenida, Mi Little Irisu ❤️</h2>
+      <p class="auth-desc">Ingresa tu clave secreta para abrir tus recuerdos de Navidad.</p>
+
+      <form class="auth-form" id="auth-form" autocomplete="off">
+        <div class="auth-input-wrap">
+          <input
+            type="password"
+            id="auth-pass-input"
+            class="auth-input"
+            placeholder="Escribe tu clave secreta..."
+            required
+          >
+          <button type="button" class="auth-eye-btn" id="auth-eye-btn" title="Mostrar u ocultar clave" aria-label="Mostrar u ocultar clave">👁️</button>
+        </div>
+        <p class="auth-error-msg" id="auth-error-msg" aria-live="polite"></p>
+        <button type="submit" class="auth-submit-btn" id="auth-submit-btn">Abrir Libro de Aventuras ✨</button>
+      </form>
+
+      <p class="auth-footnote">Hecho con todo mi amor para ti 🎄</p>
+    </div>
+  </div>
 
   <!-- ======================================================================
        🎵 SECCIÓN DE MÚSICA (CANCION DE LA WEB)
@@ -116,16 +145,17 @@
 
       <div class="envelopes-row">
         
-        <!-- ✉️ SOBRE 1:
-             Para cambiar la foto: reemplaza el archivo en "assets/img/sobres/sobre1.jpg"
-             o cambia el src="assets/img/sobres/tu_foto.jpg" aquí abajo: -->
-        <div class="envelope-card" id="envelope-1">
+        <!-- ✉️ SOBRE 1 (Día 1): -->
+        <div class="envelope-card" id="envelope-1" data-unlock-day="1">
           <div class="envelope-wrapper">
             <div class="envelope-flap"></div>
             <div class="envelope-seal-btn">💌</div>
             <div class="envelope-letter">
-              <!-- 📸 FOTO SOBRE 1: -->
-              <img src="assets/img/sobres/sobre1.svg" alt="Recuerdo de amor" class="envelope-letter-img">
+              <!-- 🎬 VIDEO SOBRE 1: -->
+              <video class="envelope-letter-video" controls playsinline preload="metadata">
+                <source src="assets/videos/video1.MOV" type="video/mp4">
+                Tu navegador no puede reproducir este video.
+              </video>
               <!-- ✏️ TEXTO SOBRE 1: -->
               <p class="envelope-letter-text">
                 "Desde el primer instante en que empezamos a platicar, sentí una conexión tan pura. Disfruto cada segundo a tu lado, tu risa ilumina mis días más difíciles y me llena de vida."
@@ -137,16 +167,17 @@
           </div>
         </div>
 
-        <!-- ✉️ SOBRE 2:
-             Para cambiar la foto: reemplaza el archivo en "assets/img/sobres/sobre2.jpg"
-             o cambia el src="assets/img/sobres/tu_foto.jpg" aquí abajo: -->
-        <div class="envelope-card" id="envelope-2">
+        <!-- ✉️ SOBRE 2 (Día 2): -->
+        <div class="envelope-card" id="envelope-2" data-unlock-day="2">
           <div class="envelope-wrapper">
             <div class="envelope-flap blush"></div>
             <div class="envelope-seal-btn">💖</div>
             <div class="envelope-letter">
-              <!-- 📸 FOTO SOBRE 2: -->
-              <img src="assets/img/sobres/sobre2.svg" alt="Recuerdo tierno" class="envelope-letter-img">
+              <!-- 🎬 VIDEO SOBRE 2: -->
+              <video class="envelope-letter-video" controls playsinline preload="metadata">
+                <source src="assets/videos/video2.MOV" type="video/mp4">
+                Tu navegador no puede reproducir este video.
+              </video>
               <!-- ✏️ TEXTO SOBRE 2: -->
               <p class="envelope-letter-text">
                 "No hay lugar en el mundo donde me sienta más en paz que cuando estoy contigo. Disfruto tanto tu compañía; estar a tu lado hace que el tiempo vuele y siempre quiera más."
@@ -158,16 +189,17 @@
           </div>
         </div>
 
-        <!-- ✉️ SOBRE 3:
-             Para cambiar la foto: reemplaza el archivo en "assets/img/sobres/sobre3.jpg"
-             o cambia el src="assets/img/sobres/tu_foto.jpg" aquí abajo: -->
-        <div class="envelope-card" id="envelope-3">
+        <!-- ✉️ SOBRE 3 (Día 3): -->
+        <div class="envelope-card" id="envelope-3" data-unlock-day="3">
           <div class="envelope-wrapper">
             <div class="envelope-flap deep"></div>
             <div class="envelope-seal-btn">✨</div>
             <div class="envelope-letter">
-              <!-- 📸 FOTO SOBRE 3: -->
-              <img src="assets/img/sobres/sobre3.svg" alt="Recuerdo especial" class="envelope-letter-img">
+              <!-- 🎬 VIDEO SOBRE 3: -->
+              <video class="envelope-letter-video" controls playsinline preload="metadata">
+                <source src="assets/videos/video3.MOV" type="video/mp4">
+                Tu navegador no puede reproducir este video.
+              </video>
               <!-- ✏️ TEXTO SOBRE 3: -->
               <p class="envelope-letter-text">
                 "Amo tu forma de ser, tus ocurrencias, tu dulzura y cómo me haces sentir tan amado. Eres la casualidad más bonita que el destino puso en mi camino."
@@ -183,31 +215,31 @@
 
       <!-- POLAROIDS ESTÁTICAS DE INICIO -->
       <div class="static-memories-row">
-        
-        <!-- Polaroid Estática 1 -->
-        <div class="polaroid-face polaroid-tilt-left" style="position:relative; min-height: 340px;">
+
+        <!-- Polaroid Estática 1 (Día 4) -->
+        <div class="polaroid-face polaroid-tilt-left" style="position:relative;" data-unlock-day="4">
           <div class="washi-tape" style="top:-10px; left:20px; width:100px;"></div>
-          <div class="polaroid-photo-wrapper" style="height:220px;">
+          <div class="polaroid-photo-wrapper">
             <!-- 📸 FOTO ESTÁTICA 1: -->
-            <img src="assets/img/diversion/foto1.svg" alt="Sonrisas juntos" class="polaroid-img">
+            <img src="assets/img/salidas/salida 4.jpg" alt="Selfie juntitos sonriendo" class="polaroid-img">
           </div>
           <!-- ✏️ TÍTULO Y TEXTO: -->
-          <p class="polaroid-caption">Tu compañía es mi regalo favorito</p>
-          <p style="font-family: var(--font-note); font-size: 1rem; color: var(--text-muted); text-align: center; margin-top: 4px;">
+          <p class="polaroid-caption">Miradas que lo dicen todo 💕</p>
+          <p class="polaroid-note-sub">
             Cualquier momento ordinario se vuelve inolvidable si es contigo.
           </p>
         </div>
 
-        <!-- Polaroid Estática 2 -->
-        <div class="polaroid-face polaroid-tilt-right" style="position:relative; min-height: 340px;">
+        <!-- Polaroid Estática 2 (Día 5) -->
+        <div class="polaroid-face polaroid-tilt-right" style="position:relative;" data-unlock-day="5">
           <div class="washi-tape right" style="top:-10px; right:20px; width:100px;"></div>
-          <div class="polaroid-photo-wrapper" style="height:220px;">
+          <div class="polaroid-photo-wrapper">
             <!-- 📸 FOTO ESTÁTICA 2: -->
-            <img src="assets/img/salidas/foto2.svg" alt="Paseos de la mano" class="polaroid-img">
+            <img src="assets/img/salidas/salida 5.jpg" alt="Beso tierno en la mejilla" class="polaroid-img">
           </div>
           <!-- ✏️ TÍTULO Y TEXTO: -->
-          <p class="polaroid-caption">A tu lado no existen los días grises</p>
-          <p style="font-family: var(--font-note); font-size: 1rem; color: var(--text-muted); text-align: center; margin-top: 4px;">
+          <p class="polaroid-caption">Un beso tuyo y el mundo se detiene 😘</p>
+          <p class="polaroid-note-sub">
             Gracias por llenar cada instante de sonrisas sinceras y cariño.
           </p>
         </div>
@@ -240,12 +272,8 @@
 
       <div class="cards-grid">
         
-        <!-- ====================================================
-             📸 TARJETA DIVERSIÓN 1:
-             - Foto del frente: src="assets/img/diversion/foto1.svg" (o tu foto .jpg)
-             - Reverso: Texto que se lee al voltear la tarjeta
-             ==================================================== -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA DIVERSIÓN 1 (Día 6): -->
+        <div class="polaroid-flip-card" data-unlock-day="6">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front polaroid-tilt-left">
               <div class="card-tools">
@@ -253,9 +281,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/diversion/foto1.svg" alt="Diversión juntos" class="polaroid-img">
+                <img src="assets/img/diversion/diversion1.jpg" alt="Sonrisa alegre de cerca" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Risas que curan el alma 😂</p>
+              <p class="polaroid-caption">Esa sonrisa que me reinicia el alma 😍</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <!-- REVERSO (NOTAS ESCRITAS A MANO): -->
@@ -273,11 +301,8 @@
           </div>
         </div>
 
-        <!-- ====================================================
-             📸 TARJETA DIVERSIÓN 2:
-             - Foto del frente: src="assets/img/diversion/foto2.svg" (o tu foto .jpg)
-             ==================================================== -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA DIVERSIÓN 2 (Día 7): -->
+        <div class="polaroid-flip-card" data-unlock-day="7">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front polaroid-tilt-right">
               <div class="card-tools">
@@ -285,9 +310,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/diversion/foto2.svg" alt="Travesuras" class="polaroid-img">
+                <img src="assets/img/diversion/diversion2.jpg" alt="Riendo juntos recostados" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Cómplices de Todo 🤪</p>
+              <p class="polaroid-caption">Mi lugar favorito: entre tus risas y abrazos 🤗</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -304,11 +329,8 @@
           </div>
         </div>
 
-        <!-- ====================================================
-             📸 TARJETA DIVERSIÓN 3:
-             - Foto del frente: src="assets/img/diversion/foto3.svg" (o tu foto .jpg)
-             ==================================================== -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA DIVERSIÓN 3 (Día 8): -->
+        <div class="polaroid-flip-card" data-unlock-day="8">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front">
               <div class="card-tools">
@@ -316,9 +338,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/diversion/foto3.svg" alt="Felicidad pura" class="polaroid-img">
+                <img src="assets/img/diversion/diversion3.jpg" alt="Videollamada sonriendo" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Felicidad Inolvidable ✨</p>
+              <p class="polaroid-caption">Ni la distancia apaga tu hermosa sonrisa 📱✨</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -363,8 +385,8 @@
 
       <div class="cards-grid">
         
-        <!-- 📸 TARJETA ENTUSIASMO 1: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA ENTUSIASMO 1 (Día 9): -->
+        <div class="polaroid-flip-card" data-unlock-day="9">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front polaroid-tilt-right">
               <div class="card-tools">
@@ -372,9 +394,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/entusiasmo/foto1.svg" alt="Nuestros Sueños" class="polaroid-img">
+                <img src="assets/img/entusiasmo/verte1.jpg" alt="Tomando frappés juntos" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Planes que nos Ilusionan 🌟</p>
+              <p class="polaroid-caption">Frappés, miradas y mil pláticas contigo 🥤💓</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -391,8 +413,8 @@
           </div>
         </div>
 
-        <!-- 📸 TARJETA ENTUSIASMO 2: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA ENTUSIASMO 2 (Día 10): -->
+        <div class="polaroid-flip-card" data-unlock-day="10">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front polaroid-tilt-left">
               <div class="card-tools">
@@ -400,9 +422,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/entusiasmo/foto2.svg" alt="Nuestra Energía" class="polaroid-img">
+                <img src="assets/img/entusiasmo/verte2.JPG" alt="Muy cerquita en el camino" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">La Emoción de Verte 💓</p>
+              <p class="polaroid-caption">Cada viaje a tu lado es mi momento favorito 🚌❤️</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -419,8 +441,8 @@
           </div>
         </div>
 
-        <!-- 📸 TARJETA ENTUSIASMO 3: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA ENTUSIASMO 3 (Día 11): -->
+        <div class="polaroid-flip-card" data-unlock-day="11">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front">
               <div class="card-tools">
@@ -428,9 +450,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/entusiasmo/foto3.svg" alt="Conquistar el Mundo" class="polaroid-img">
+                <img src="assets/img/entusiasmo/verte3.jpg" alt="Abrazo cálido juntos" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Comernos el Mundo 🌍</p>
+              <p class="polaroid-caption">Abrazarte fuerte y no soltarte nunca 🫂💖</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -475,8 +497,8 @@
 
       <div class="cards-grid">
         
-        <!-- 📸 TARJETA DORMIR 1: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA DORMIR 1 (Día 12): -->
+        <div class="polaroid-flip-card" data-unlock-day="12">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front polaroid-tilt-left">
               <div class="card-tools">
@@ -484,9 +506,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/dormir/Foto 1 Durmiendo.jpg" alt="Siestas Juntos" class="polaroid-img">
+                <img src="assets/img/dormir/Foto 1 Durmiendo.jpg" alt="Durmiendo acurrucada junto a mí" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Siestas Interminables 💤</p>
+              <p class="polaroid-caption">Dormidita entre mis brazos en el camino 💤❤️</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -503,8 +525,8 @@
           </div>
         </div>
 
-        <!-- 📸 TARJETA DORMIR 2: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA DORMIR 2 (Día 13): -->
+        <div class="polaroid-flip-card" data-unlock-day="13">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front polaroid-tilt-right">
               <div class="card-tools">
@@ -512,9 +534,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/dormir/durmiendo 2.jpg" alt="Abrazados en el Frío" class="polaroid-img">
+                <img src="assets/img/dormir/durmiendo 2.jpg" alt="Dormida en mi hombro durante el viaje" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Abrazaditos en el Frío 🧸</p>
+              <p class="polaroid-caption">Tu cabecita en mi hombro es mi paz entera 🌙</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -531,8 +553,8 @@
           </div>
         </div>
 
-        <!-- 📸 TARJETA DORMIR 3: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA DORMIR 3 (Día 14): -->
+        <div class="polaroid-flip-card" data-unlock-day="14">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front">
               <div class="card-tools">
@@ -540,9 +562,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/dormir/durminedo 3.jpg" alt="Desveladas de Amor" class="polaroid-img">
+                <img src="assets/img/dormir/durminedo 3.jpg" alt="Dormida con flores y caricias" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Pláticas de Madrugada 🌌</p>
+              <p class="polaroid-caption">Flores, caricias y sueños contigo 🌸💤</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -587,8 +609,8 @@
 
       <div class="cards-grid">
         
-        <!-- 📸 TARJETA ESCUELA 1: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA ESCUELA 1 (Día 15): -->
+        <div class="polaroid-flip-card" data-unlock-day="15">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front polaroid-tilt-right">
               <div class="card-tools">
@@ -596,9 +618,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/escuela/vida escuela1.jpg" alt="Estudiando Juntos" class="polaroid-img">
+                <img src="assets/img/escuela/vida escuela1.jpg" alt="Tocando tu nariz jugando en la escuela" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">El Mejor Equipo de Estudio ✍️</p>
+              <p class="polaroid-caption">Boop en la nariz entre clases y risas 🤭💕</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -615,8 +637,8 @@
           </div>
         </div>
 
-        <!-- 📸 TARJETA ESCUELA 2: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA ESCUELA 2 (Día 16): -->
+        <div class="polaroid-flip-card" data-unlock-day="16">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front polaroid-tilt-left">
               <div class="card-tools">
@@ -624,9 +646,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/escuela/vida escuela2.jpg" alt="Apoyo en Exámenes" class="polaroid-img">
+                <img src="assets/img/escuela/vida escuela2.jpg" alt="Sonriendo con flores y Our Adventure Book" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Café, Apuntes & Ánimo ☕</p>
+              <p class="polaroid-caption">Tu sonrisa, flores y nuestro Adventure Book 💐📖</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -642,10 +664,9 @@
             </div>
           </div>
         </div>
-        </button>
 
-        <!-- 📸 TARJETA ESCUELA 3: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA ESCUELA 3 (Día 17): -->
+        <div class="polaroid-flip-card" data-unlock-day="17">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front">
               <div class="card-tools">
@@ -653,9 +674,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/escuela/vida escuela3.jpg" alt="Celebrando Logros" class="polaroid-img">
+                <img src="assets/img/escuela/vida escuela3.jpg" alt="Abrazados sonriendo en el salón" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Celebrando Cada Meta 🏆</p>
+              <p class="polaroid-caption">Hasta en los días de escuela brillamos juntos 📚✨</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -700,8 +721,8 @@
 
       <div class="cards-grid">
         
-        <!-- 📸 TARJETA SALIDAS 1: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA SALIDAS 1 (Día 18): -->
+        <div class="polaroid-flip-card" data-unlock-day="18">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front polaroid-tilt-left">
               <div class="card-tools">
@@ -709,9 +730,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/salidas/salida1.jpg" alt="Citas Románticas" class="polaroid-img">
+                <img src="assets/img/salidas/salida1.jpg" alt="Junto a Santa y el árbol de Navidad" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Nuestra Cita Favorita 🍝</p>
+              <p class="polaroid-caption">Nuestra magia navideña frente al árbol 🎄🎅</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -728,8 +749,8 @@
           </div>
         </div>
 
-        <!-- 📸 TARJETA SALIDAS 2: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA SALIDAS 2 (Día 19): -->
+        <div class="polaroid-flip-card" data-unlock-day="19">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front polaroid-tilt-right">
               <div class="card-tools">
@@ -737,9 +758,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/salidas/salida2.jpg" alt="Paseos Juntos" class="polaroid-img">
+                <img src="assets/img/salidas/salida2.jpg" alt="Besito en la mejilla con puchero" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Caminar de Tu Mano 🤝</p>
+              <p class="polaroid-caption">Besitos robados y pucheros que adoro 😘💞</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -756,8 +777,8 @@
           </div>
         </div>
 
-        <!-- 📸 TARJETA SALIDAS 3: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA SALIDAS 3 (Día 20): -->
+        <div class="polaroid-flip-card" data-unlock-day="20">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front">
               <div class="card-tools">
@@ -765,9 +786,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/salidas/foto3.svg" alt="Atardeceres Mágicos" class="polaroid-img">
+                <img src="assets/img/salidas/salida3.jpg" alt="Cenando juntos con un ramo de flores" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Atardeceres Contigo 🌅</p>
+              <p class="polaroid-caption">Cenas bonitas, flores y tú frente a mí 💐🍽️</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -812,8 +833,8 @@
 
       <div class="cards-grid">
         
-        <!-- 📸 TARJETA PERRITAS 1: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA PERRITAS 1 (Día 21): -->
+        <div class="polaroid-flip-card" data-unlock-day="21">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front polaroid-tilt-right">
               <div class="card-tools">
@@ -821,14 +842,14 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/perritas/foto1.svg" alt="Tus Perritas" class="polaroid-img">
+                <img src="assets/img/perritas/perro1.jpg" alt="Perrita miel con blanco junto a ti" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Las Reinas de la Casa 👑🐶</p>
+              <p class="polaroid-caption">Miradita tierna esperando un besito 🐶💕</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
               <div class="back-header">
-                <span class="back-date">📅 Familia Completa</span>
+                <span class="back-date">📅 Tu Familia Completa</span>
                 <span class="back-stamp">🐾</span>
               </div>
               <!-- ✏️ TU TEXTO DEL REVERSO: -->
@@ -840,8 +861,8 @@
           </div>
         </div>
 
-        <!-- 📸 TARJETA PERRITAS 2: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA PERRITAS 2 (Día 22): -->
+        <div class="polaroid-flip-card" data-unlock-day="22">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front polaroid-tilt-left">
               <div class="card-tools">
@@ -849,9 +870,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/perritas/foto2.svg" alt="Amor Incondicional" class="polaroid-img">
+                <img src="assets/img/perritas/perro2.jpg" alt="Perrita atigrada sonriendo en tu regazo" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Colitas Felices 🐕💕</p>
+              <p class="polaroid-caption">Sonrisa peluda en el regazo de mamá 🐕✨</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -868,8 +889,8 @@
           </div>
         </div>
 
-        <!-- 📸 TARJETA PERRITAS 3: -->
-        <div class="polaroid-flip-card">
+        <!-- 📸 TARJETA PERRITAS 3 (Día 23): -->
+        <div class="polaroid-flip-card" data-unlock-day="23">
           <div class="polaroid-inner">
             <div class="polaroid-face polaroid-front">
               <div class="card-tools">
@@ -877,9 +898,9 @@
               </div>
               <div class="polaroid-photo-wrapper">
                 <!-- 📸 FOTO: -->
-                <img src="assets/img/perritas/foto3.svg" alt="Paseos Perrunos" class="polaroid-img">
+                <img src="assets/img/perritas/perro3.jpg" alt="Perrita negrita de ojos miel en su cobija" class="polaroid-img">
               </div>
-              <p class="polaroid-caption">Paseos en Manada 🐾✨</p>
+              <p class="polaroid-caption">Ojitos color miel llenos de ternura 🐾🤎</p>
               <div class="card-hint-flip">🔄 Toca para girar la foto</div>
             </div>
             <div class="polaroid-face polaroid-back">
@@ -889,7 +910,7 @@
               </div>
               <!-- ✏️ TU TEXTO DEL REVERSO: -->
               <p class="back-note-text">
-                "Salir a caminar todos juntos, cuidándolas y disfrutando del día. Cada una de ellas forma una parte invaluable de tus recuerdos de este año."
+                " Cada una de ellas forma una parte invaluable de tus recuerdos de este año."
               </p>
               <div class="back-signature">Siempre juntos las cuatro 💕</div>
             </div>
@@ -899,7 +920,6 @@
       </div>
     </section>
 
-    
     <!-- ======================================================================
          💌 GRAN FINAL: LA CARTA ANIMADA DE NAVIDAD
          ======================================================================
@@ -912,8 +932,8 @@
       <p class="final-letter-header">El Deseo Más Hermoso de Mi Vida</p>
       <h2 class="final-letter-sub">Una Carta Especial Para Ti</h2>
 
-      <!-- Sobre Sellado Interactivo -->
-      <div class="sealed-envelope-box" id="sealed-envelope-trigger" title="Haz clic para abrir la carta">
+      <!-- Sobre Sellado Interactivo (Día 24 - 23:30) -->
+      <div class="sealed-envelope-box" id="sealed-envelope-trigger" data-unlock-day="24" data-unlock-hour="23" data-unlock-minute="30" title="Haz clic para abrir la carta">
         <div class="sealed-envelope">
           <div class="wax-seal">
             ❤️
@@ -923,6 +943,10 @@
       </div>
 
     </section>
+
+    <div class="session-footer-bar">
+      <button type="button" class="session-switch-btn" id="viewer-logout-btn" title="Cambiar acceso">🔒 Cambiar acceso</button>
+    </div>
 
   </main>
 
@@ -935,21 +959,40 @@
       
       <!-- ✏️ ENCABEZADO DE LA CARTA: -->
       <p class="letter-salutation">Mi amor, mi princesa</p>
-      <h3 class="letter-recipient">Little Irisu ❤️</h3>
+      <h3 class="letter-recipient"> LA GRAN PULGA  ❤️</h3>
+<!-- ✏️ POEMA DE AMOR PARA ELLA: -->
+     <!-- ✏️ POEMA DE AMOR CON MÁS RITMO: -->
+      
+     <!-- ✏️ POEMA DE AMOR CON RIMA EN CADA FINAL: -->
+      <div class="letter-body" style="text-align: center; margin-top: 24px;">
+        <p style="font-family: var(--font-note); font-size: 1.15rem; line-height: 1.8; color: var(--text-main);">
+          Tus ojos de café son mi lucero,<br>
+          el brillo de tu paz que tanto quiero,<br>
+          la luz con la que miro y en la que creo,<br>
+          el dulce puerto a donde siempre llego.
+        </p>
+        <p style="font-family: var(--font-note); font-size: 1.15rem; line-height: 1.8; color: var(--text-main); margin-top: 16px;">
+          Admiro tu valor y tu osadía,<br>
+          la fuerza con que guías cada día,<br>
+          tu calma que desarma la tormenta<br>
+          y el alma de bondad que te sustenta.
+        </p>
+        <p style="font-family: var(--font-note); font-size: 1.15rem; line-height: 1.8; color: var(--text-main); margin-top: 16px;">
+          Sé bien que dejas sola tu trinchera,<br>
+          tu espacio y tus rutinas poruera,<br>
+          por ir contra el reloj y la distancia<br>
+          a darme de tus besos la ganancia.
+        </p>
+        <p style="font-family: var(--font-note); font-size: 1.15rem; line-height: 1.8; color: var(--text-main); margin-top: 16px;">
+          Un solo beso tuyo borra el peso,<br>
+          y vivo prisionero de tus besos;<br>
+          amarte es la fortuna más sincera,<br>
+          mi vida, mi promesa y mi bandera.
+          mi camino y mi destino, mi vida entera.
+          encaminado a tu amor, mi amada, mi fiel escudera.
 
-      <!-- ✏️ TU CARTA DE AMOR COMPLETA: -->
-      <div class="letter-body">
-        <p>
-          Mirar hacia atrás y recorrer todo este año a tu lado me hace darme cuenta de lo inmensamente afortunado que soy de tenerte en mi vida. Hemos compartido tantas cosas: risas interminables que nos alegraron los días, proyectos y sueños que encendieron nuestra chispa, tardes de descanso donde solo existíamos tú y yo, el esfuerzo mutuo superando la escuela, salidas inolvidables donde el tiempo se detenía, y el amor más tierno junto a nuestras hermosas perritas.
-        </p>
-        <p style="margin-top: 14px;">
-          Cada día que pasa me convenzo más de que no hay nadie como tú. Eres mi refugio, mi alegría, mi compañera de vida y la dueña absoluta de mi corazón. No imagino mis días sin tu sonrisa, sin tu voz ni sin tus abrazos que todo lo curan.
-        </p>
-        <p style="margin-top: 14px;">
-          Esta Navidad, mi único y más grande deseo no viene envuelto en papel de regalo: mi regalo eres tú. Quiero prometerte que cuidaré de ti, te apoyaré en cada paso y te amaré con todas las fuerzas de mi alma.
         </p>
       </div>
-
       <!-- ====================================================================
            📸 FOTO DE LOS DOS DENTRO DE LA CARTA FINAL:
            Para cambiarla:
@@ -969,7 +1012,7 @@
         </button>
       </div>
 
-      <p class="letter-closing">Con todo mi amor por siempre,<br>Tu novio que te adora 💕</p>
+      <p class="letter-closing">Con todo mi amor por siempre,<br>Tu unico ,inigualable y adorado, Charmin.💕</p>
     </div>
   </div>
 
@@ -983,6 +1026,40 @@
         </div>
         <p class="polaroid-caption" id="lightbox-caption"></p>
       </div>
+    </div>
+  </div>
+
+  <!-- Barra Flotante de Herramientas CRUD (Solo visible en Rol Creador) -->
+  <aside class="crud-bar" id="crud-bar" aria-label="Panel de administración CRUD">
+    <span class="crud-role-pill">👑 Rol CRUD</span>
+    <button type="button" class="crud-btn crud-btn-primary" id="crud-add-btn">➕ Nueva Tarjeta</button>
+    <button type="button" class="crud-btn" id="crud-edit-final-btn">✉️ Carta Final</button>
+    <button type="button" class="crud-btn" id="crud-edit-music-btn">🎵 Música</button>
+    <button type="button" class="crud-btn" id="crud-preview-viewer-btn">👁️ Ver como Ella</button>
+    <button type="button" class="crud-btn crud-btn-save" id="crud-export-html-btn">💾 Descargar HTML</button>
+    <button type="button" class="crud-btn" id="crud-settings-btn">⚙️ Claves</button>
+    <button type="button" class="crud-btn crud-btn-danger" id="crud-logout-btn">🚪 Salir</button>
+  </aside>
+
+  <!-- Banner de Simulación de Vista de Ella (para probar bloqueos por fecha) -->
+  <div class="viewer-preview-banner" id="viewer-preview-banner">
+    <span>👁️ Estás viendo como <strong>Ella (Solo Ver)</strong></span>
+    <label class="preview-date-label">
+      Fecha prueba:
+      <input type="datetime-local" id="crud-sim-date-input" class="preview-date-input">
+    </label>
+    <button type="button" class="crud-btn" id="crud-sim-real-btn">Hoy real</button>
+    <button type="button" class="crud-btn crud-btn-primary" id="crud-exit-preview-btn">🔙 Volver a CRUD</button>
+  </div>
+
+  <!-- Modal Universal CRUD (Crear / Editar / Configurar) -->
+  <div class="crud-modal-overlay" id="crud-modal-overlay" role="dialog" aria-modal="true">
+    <div class="crud-modal-box">
+      <div class="crud-modal-header">
+        <h3 class="crud-modal-title" id="crud-modal-title">Editar Recuerdo</h3>
+        <button type="button" class="crud-modal-close" id="crud-modal-close">✕</button>
+      </div>
+      <div class="crud-modal-body" id="crud-modal-body"></div>
     </div>
   </div>
 
